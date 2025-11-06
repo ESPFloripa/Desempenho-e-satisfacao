@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula EAD - Avaliação de Desempenho e Satisfação do Usuário</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define o Inter como a fonte padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Estilo para a imagem de fundo do cabeçalho com overlay */
+        .header-bg {
+            /* Link direto para a imagem .jpeg, mais estável que o link do Imgur */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.imgur.com/f78h8xZ.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Estilos para o acordeão */
+        .activity-content {
+            /* Transição suave para max-height */
+            transition: max-height 0.5s ease-in-out;
+            overflow: hidden;
+        }
+
+        /* Classe para o vídeo responsivo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Tela de Login (Nova) -->
+    <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.imgur.com/f78h8xZ.jpeg'); background-size: cover; background-position: center;">
+        <div class="bg-gray-900 bg-opacity-80 backdrop-blur-sm p-8 rounded-xl shadow-2xl max-w-lg w-full text-center text-gray-200">
+            <!-- Textos solicitados -->
+            <p class="text-sm font-semibold text-blue-300 uppercase tracking-wider">Especialização em Liderança e Gestão em Saúde</p>
+            <h1 class="text-3xl font-bold text-white mt-2 mb-2">Avaliação de Desempenho e Satisfação do Usuário</h1>
+            <p class="text-lg text-gray-300 mb-6">Escola de Saúde Pública de Florianópolis</p>
+            
+            <p class="text-sm text-yellow-300 mb-4">Conteúdo restrito aos alunos regularmente matriculados no curso.</p>
+            <p class="text-base text-gray-200 mb-4">Por favor, insira a senha para acessar esta aula:</p>
+
+            <!-- Formulário de Senha -->
+            <form id="login-form">
+                <input type="password" id="password-input" class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite a senha">
+                <!-- Mensagem de erro (escondida) -->
+                <p id="error-message" class="text-red-400 text-sm mt-3 text-left h-5 hidden">Senha incorreta. Tente novamente.</p>
+                <button type="submit" id="login-button" class="w-full p-3 mt-4 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold text-white transition-all duration-300">
+                    Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal (Escondido por padrão) -->
+    <div id="main-content" class="hidden">
+        
+        <!-- Cabeçalho -->
+        <header class="header-bg shadow-lg">
+            <div class="container mx-auto px-4 py-12 md:py-20 text-center">
+                <div class="max-w-3xl mx-auto bg-black bg-opacity-30 p-6 rounded-xl backdrop-blur-sm">
+                    <span class="text-sm font-semibold text-blue-300 uppercase tracking-wider">Especialização em Liderança e Gestão em Saúde</span>
+                    <h1 class="text-3xl md:text-5xl font-bold text-white mt-2 mb-4">Avaliação de Desempenho e Satisfação do Usuário</h1>
+                    <p class="text-lg md:text-xl text-gray-200">Escola de Saúde Pública de Florianópolis</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="container mx-auto px-4 py-8 md:py-12">
+            <div class="max-w-4xl mx-auto space-y-6">
+
+                <!-- Atividade 1: Vídeo e Leitura -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl">
+                    <!-- Cabeçalho da Atividade (Clicável) -->
+                    <div id="header-1" class="activity-header flex justify-between items-center p-5 md:p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 border-b border-gray-200"
+                         aria-expanded="true" aria-controls="content-1">
+                        <div class="flex items-center space-x-4">
+                            <!-- Ícone -->
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg md:text-xl font-bold text-blue-800">1ª Atividade - Vídeo e Leitura</h2>
+                                <span class="text-sm text-gray-500">A importância da avaliação de desempenho</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="hidden sm:flex items-center text-sm font-medium text-gray-600">
+                                <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                30 minutos
+                            </span>
+                            <!-- Ícone de Seta -->
+                            <svg id="arrow-1" class="w-6 h-6 text-gray-500 transition-transform duration-300" style="transform: rotate(180deg);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <!-- Conteúdo da Atividade -->
+                    <div id="content-1" class="activity-content p-5 md:p-6">
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Assista ao vídeo introdutório:
+                        </p>
+                        
+                        <!-- Vídeo Incorporado -->
+                        <div class="video-container mb-6 shadow-lg">
+                            <iframe 
+                                src="https://www.youtube.com/embed/qS8PDOxDXDo" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Caso queira se aprofundar, leia o texto: A importância da Avaliação de Desempenho.
+                        </p>
+
+                        <a href="https://drive.google.com/file/d/1RD4Ezkh0z4EN748NLU9L-RkWK7BMmgqQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Acessar Texto
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Atividade 2: Exercício -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl">
+                    <!-- Cabeçalho da Atividade (Clicável) -->
+                    <div id="header-2" class="activity-header flex justify-between items-center p-5 md:p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 border-b border-gray-200"
+                         aria-expanded="false" aria-controls="content-2">
+                        <div class="flex items-center space-x-4">
+                            <!-- Ícone -->
+                            <div class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg md:text-xl font-bold text-orange-800">2ª Atividade - Exercício</h2>
+                                <span class="text-sm text-gray-500">Elaboração de avaliação de desempenho</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="hidden sm:flex items-center text-sm font-medium text-gray-600">
+                                <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                30 minutos
+                            </span>
+                            <!-- Ícone de Seta -->
+                            <svg id="arrow-2" class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <!-- Conteúdo da Atividade -->
+                    <div id="content-2" class="activity-content p-5 md:p-6" style="max-height: 0px;">
+                        <p class="text-base text-gray-700 leading-relaxed mb-4">
+                            A avaliação de desempenho em grandes organizações é uma boa prática de liderança usualmente conduzida pelo setor de recursos humanos, mas quando a instituição não tem processo estabelecido nada impede de uma área ou setor estabelecer ou adotar um processo próprio. Em um processo de avaliação, assim como no caso da pesquisa de clima organizacional, é importante avaliar a relevância da pergunta e os desdobramentamentos que a resposta pode trazer. Quanto mais suscinta a avaliação maior a adesão e maior a praticidade no processo, ao mesmo tempo devemos ter um cuidado de avaliar todos os pontos de maior importância.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed mb-4">
+                            Como exercício, pensando do seu ponto de vista como gestor de uma equipe de trabalho, selecione entre 10 e 15 questões para avaliação de sua equipe entre as questões sugeridas 
+                            <a href="https://drive.google.com/file/d/1A44CmyYnqcn3ZGTnC9BwHp7KcYQ8iznS/view" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline font-medium">neste arquivo</a>. 
+                            Caso sinta necessidade você pode fazer adaptações nas perguntas sugeridas ou elaborar outras que sejam pertinentes à avaliação de indivíduos da sua equipe, pois cada organização deve padronizar sua avaliação conforme suas necessidades.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Caso você não seja gestor de equipe utilize a perspectiva de um coordenador de unidade de saúde.
+                        </p>
+                        <a href="https://forms.gle/nfQhmCSpBWkLdAxz6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3 bg-orange-600 text-white font-semibold rounded-lg shadow-md hover:bg-orange-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                            Utilize o formulário online
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Atividade 3: Leitura -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl">
+                    <!-- Cabeçalho da Atividade (Clicável) -->
+                    <div id="header-3" class="activity-header flex justify-between items-center p-5 md:p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 border-b border-gray-200"
+                         aria-expanded="false" aria-controls="content-3">
+                        <div class="flex items-center space-x-4">
+                            <!-- Ícone -->
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg md:text-xl font-bold text-blue-800">3ª Atividade - Vídeo e Leitura</h2>
+                                <span class="text-sm text-gray-500">Avaliação da satisfação do usuário</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="hidden sm:flex items-center text-sm font-medium text-gray-600">
+                                <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                30 minutos
+                            </span>
+                            <!-- Ícone de Seta -->
+                            <svg id="arrow-3" class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <!-- Conteúdo da Atividade -->
+                    <div id="content-3" class="activity-content p-5 md:p-6" style="max-height: 0px;">
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Assista ao vídeo introdutório:
+                        </p>
+
+                        <!-- Vídeo Incorporado -->
+                        <div class="video-container mb-6 shadow-lg">
+                            <iframe 
+                                src="https://www.youtube.com/embed/bMc7aPJKl38" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Caso queira se aprofundar, leia o texto: A importância da Avaliação do Usuário.
+                        </p>
+
+                        <a href="https://drive.google.com/file/d/1175Q6_P3iaJN-FXl981NU8uaNG3AJThw/view" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Acessar Texto
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Atividade 4: Vídeo -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl">
+                    <!-- Cabeçalho da Atividade (Clicável) -->
+                    <div id="header-4" class="activity-header flex justify-between items-center p-5 md:p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 border-b border-gray-200"
+                         aria-expanded="false" aria-controls="content-4">
+                        <div class="flex items-center space-x-4">
+                            <!-- Ícone -->
+                            <div class="flex-shrink-0 w-12 h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg md:text-xl font-bold text-teal-800">4ª Atividade - Vídeo</h2>
+                                <span class="text-sm text-gray-500">O que é o NPS</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="hidden sm:flex items-center text-sm font-medium text-gray-600">
+                                <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                10 minutos
+                            </span>
+                            <!-- Ícone de Seta -->
+                            <svg id="arrow-4" class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <!-- Conteúdo da Atividade -->
+                    <div id="content-4" class="activity-content p-5 md:p-6" style="max-height: 0px;">
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Assista ao vídeo sobre o que é o NPS (Net Promoter Score).
+                        </p>
+                        <!-- Vídeo Incorporado -->
+                        <div class="video-container shadow-lg">
+                            <iframe 
+                                src="https://www.youtube.com/embed/1c-mhjsl7bo" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atividade 5: Exercício -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl">
+                    <!-- Cabeçalho da Atividade (Clicável) -->
+                    <div id="header-5" class="activity-header flex justify-between items-center p-5 md:p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 border-b border-gray-200"
+                         aria-expanded="false" aria-controls="content-5">
+                        <div class="flex items-center space-x-4">
+                            <!-- Ícone -->
+                            <div class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg md:text-xl font-bold text-orange-800">5ª Atividade - Exercício</h2>
+                                <span class="text-sm text-gray-500">Exercício sobre NPS</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="hidden sm:flex items-center text-sm font-medium text-gray-600">
+                                <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                20 minutos
+                            </span>
+                            <!-- Ícone de Seta -->
+                            <svg id="arrow-5" class="w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <!-- Conteúdo da Atividade -->
+                    <div id="content-5" class="activity-content p-5 md:p-6" style="max-height: 0px;">
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Responda ao exercício sobre NPS no formulário online.
+                        </p>
+                        <a href="https://forms.gle/PtiP65Yf1txNfBdc9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3 bg-orange-600 text-white font-semibold rounded-lg shadow-md hover:bg-orange-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                            Acessar Formulário
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="bg-gray-800 text-gray-400 mt-12 md:mt-16">
+            <div class="container mx-auto px-4 py-8 text-center">
+                <p class="text-sm">&copy; 2025 Escola de Saúde Pública de Florianópolis. Todos os direitos reservados.</p>
+                <p class="text-xs mt-2">Este conteúdo não pode ser copiado ou redistribuído sem autorização expressa.</p>
+            </div>
+        </footer>
+
+    </div> <!-- Fim do #main-content -->
+
+    <!-- Script para o Acordeão -->
+    <script>
+        // Este script só roda DEPOIS que o login for feito e o conteúdo estiver visível
+        function initializeAccordion() {
+            // Define o primeiro item como aberto por padrão
+            const content1 = document.getElementById('content-1');
+            const header1 = document.getElementById('header-1');
+            const arrow1 = document.getElementById('arrow-1');
+
+            if (content1 && header1 && arrow1) {
+                // Define o max-height inicial para o conteúdo poder ser exibido
+                content1.style.maxHeight = content1.scrollHeight + 'px';
+                header1.setAttribute('aria-expanded', 'true');
+                arrow1.style.transform = 'rotate(180deg)';
+            }
+
+            // Adiciona o listener de clique para todos os cabeçalhos
+            const headers = document.querySelectorAll('.activity-header');
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const contentId = header.getAttribute('aria-controls');
+                    const content = document.getElementById(contentId);
+                    const arrowId = header.id.replace('header', 'arrow');
+                    const arrow = document.getElementById(arrowId);
+                    
+                    if (!content) return;
+
+                    // Verifica se o item está aberto (pelo maxHeight)
+                    if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                        // Se estiver aberto, fecha
+                        content.style.maxHeight = '0px'; // Anima para 0
+                        header.setAttribute('aria-expanded', 'false');
+                        if(arrow) arrow.style.transform = 'rotate(0deg)';
+                    } else {
+                        // Se estiver fechado, abre
+                        // Define o max-height para a altura total do conteúdo
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        header.setAttribute('aria-expanded', 'true');
+                        if(arrow) arrow.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            // Recalcular a altura em caso de redimensionamento da janela (importante para responsividade)
+            window.addEventListener('resize', () => {
+                headers.forEach(header => {
+                    const contentId = header.getAttribute('aria-controls');
+                    const content = document.getElementById(contentId);
+                    // Se o item estiver aberto, recalcula seu scrollHeight
+                    if (content && content.style.maxHeight && content.style.maxHeight !== '0px') {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    }
+                });
+            });
+        }
+    </script>
+
+    <!-- Script de Login (Novo) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            const passwordInput = document.getElementById('password-input');
+            const errorMessage = document.getElementById('error-message');
+            const loginOverlay = document.getElementById('login-overlay');
+            const mainContent = document.getElementById('main-content');
+
+            // Foca no campo de senha ao carregar
+            passwordInput.focus();
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Impede o envio do formulário
+                
+                const correctPassword = "esp2025"; // Senha definida
+
+                if (passwordInput.value === correctPassword) {
+                    // Correto
+                    errorMessage.classList.add('hidden');
+                    // Adiciona uma transição de fade out
+                    loginOverlay.style.transition = 'opacity 0.5s ease-out';
+                    loginOverlay.style.opacity = '0';
+
+                    setTimeout(() => {
+                        loginOverlay.classList.add('hidden'); // Esconde a tela de login
+                        mainContent.classList.remove('hidden'); // Mostra o conteúdo principal
+                        
+                        // INICIA o script do acordeão APÓS o login
+                        initializeAccordion(); 
+                    }, 500); // Tempo da animação
+
+                } else {
+                    // Incorreto
+                    errorMessage.textContent = 'Senha incorreta. Tente novamente.';
+                    errorMessage.classList.remove('hidden');
+                    passwordInput.value = ''; // Limpa o campo
+                    passwordInput.focus(); // Foca no campo de novo
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
